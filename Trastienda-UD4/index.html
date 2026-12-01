@@ -7,73 +7,118 @@
     <title>Trastienda</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
+    <div class="app-container">
 
-    <header>
-        <a href="index.html">La Trastienda</a>
-        <button type="button" aria-label="Buscar">🔍</button>
-        <button type="button" aria-label="Abrir menú">☰</button>
-    </header>
+        <header>
+            <a href="index.html">La Trastienda</a>
+            <button type="button" aria-label="Buscar">
+                <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+            <button type="button" aria-label="Abrir menú">
+                <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="6" x2="20" y2="6"></line>
+                    <line x1="4" y1="18" x2="20" y2="18"></line>
+                </svg>
+            </button>
+        </header>
 
-    <main>
-        <h1>Novela negra y thriller</h1>
+        <main>
+            <h1>Novela negra y thriller</h1>
 
-        <section>
-            <h2>Novedades</h2>
-            <article>
-                <h3><a href="detalle.html">La paciente silenciosa</a></h3>
-                <p>Alex Michaelides</p>
-                <p>19,90 €</p>
-            </article>
-        </section>
+            <section>
+                <h2>Novedades</h2>
+                <article class="card">
+                    <span class="badge">Novedad</span>
+                    <img src="https://placehold.co/300x450/png?text=La+paciente+silenciosa" alt="Portada: La paciente silenciosa" class="card-cover">
+                    <div class="card-body">
+                        <h3 class="card-title"><a href="detalle.html">La paciente silenciosa</a></h3>
+                        <p class="card-author">Alex Michaelides</p>
+                        <p class="card-price">19,90 €</p>
+                        <button type="button" class="btn-add">Añadir a la cesta</button>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://placehold.co/300x450/png?text=El+silencio+de+la+ciudad+blanca" alt="Portada: El silencio de la ciudad blanca" class="card-cover">
+                    <div class="card-body">
+                        <h3 class="card-title"><a href="detalle.html">El silencio de la ciudad blanca</a></h3>
+                        <p class="card-author">Eva García Sáenz de Urturi</p>
+                        <p class="card-price">20,90 €</p>
+                        <button type="button" class="btn-add">Añadir a la cesta</button>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://placehold.co/300x450/png?text=Reina+roja" alt="Portada: Reina roja" class="card-cover">
+                    <div class="card-body">
+                        <h3 class="card-title"><a href="detalle.html">Reina roja</a></h3>
+                        <p class="card-author">Juan Gómez-Jurado</p>
+                        <p class="card-price">22,50 €</p>
+                        <button type="button" class="btn-add">Añadir a la cesta</button>
+                    </div>
+                </article>
+                <article class="card">
+                    <span class="badge"></span>
+                    <img src="https://placehold.co/300x450/png?text=La+red+estúpida" alt="Portada: La red estúpida" class="card-cover">
+                    <div class="card-body">
+                        <h3 class="card-title"><a href="detalle.html">La red estúpida</a></h3>
+                        <p class="card-author">Santiago Posteguillo</p>
+                        <p class="card-price">21,90 €</p>
+                        <button type="button" class="btn-add">Añadir a la cesta</button>
+                    </div>
+                </article>
+            </section>
 
-        <section>
-            <h2>Recomendados</h2>
-            <article>
-                <h3><a href="detalle.html">El silencio de la ciudad blanca</a></h3>
-                <p>Eva García Sáenz de Urturi</p>
-                <p>20,90 €</p>
-                <button type="button">Añadir a la cesta</button>
-            </article>
-            <article>
-                <h3><a href="detalle.html">La paciente silenciosa</a></h3>
-                <p>Alex Michaelides</p>
-                <p>19,90 €</p>
-                <button type="button">Añadir a la cesta</button>
-            </article>
-            <article>
-                <h3><a href="detalle.html">La paciente silenciosa</a></h3>
-                <p>Alex Michaelides</p>
-                <p>19,90 €</p>
-                <button type="button">Añadir a la cesta</button>
-            </article>
-            <article>
-                <h3><a href="detalle.html">La paciente silenciosa</a></h3>
-                <p>Alex Michaelides</p>
-                <p>19,90 €</p>
-                <button type="button">Añadir a la cesta</button>
-            </article>
-            <article>
-                <h3><a href="detalle.html">La paciente silenciosa</a></h3>
-                <p>Alex Michaelides</p>
-                <p>19,90 €</p>
-                <button type="button">Añadir a la cesta</button>
-            </article>
-        </section>
-    </main>
+            <section>
+                <h2>Recomendados</h2>
+                <article class="card">
+                    <img src="https://placehold.co/300x450/png?text=La+verdad+del+caso+Harry+Quebert" alt="Portada: La verdad del caso Harry Quebert" class="card-cover">
+                    <div class="card-body">
+                        <h3 class="card-title"><a href="detalle.html">La verdad del caso Harry Quebert</a></h3>
+                        <p class="card-author">Joël Dicker</p>
+                        <p class="card-price">24,00 €</p>
+                        <button type="button" class="btn-add">Añadir a la cesta</button>
+                    </div>
+                </article>
+                <article class="card">
+                    <span class="badge">Novedad</span>
+                    <img src="https://placehold.co/300x450/png?text=Nosotros+en+la+luna" alt="Portada: Nosotros en la luna" class="card-cover">
+                    <div class="card-body">
+                        <h3 class="card-title"><a href="detalle.html">Nosotros en la luna</a></h3>
+                        <p class="card-author">Andy Weir</p>
+                        <p class="card-price">23,50 €</p>
+                        <button type="button" class="btn-add">Añadir a la cesta</button>
+                    </div>
+                </article>
+                <article class="card">
+                    <img src="https://placehold.co/300x450/png?text=El+nombre+del+viento" alt="Portada: El nombre del viento" class="card-cover">
+                    <div class="card-body">
+                        <h3 class="card-title"><a href="detalle.html">El nombre del viento</a></h3>
+                        <p class="card-author">Patrick Rothfuss</p>
+                        <p class="card-price">26,90 €</p>
+                        <button type="button" class="btn-add">Añadir a la cesta</button>
+                    </div>
+                </article>
+            </section>
+        </main>
 
-    <nav aria-label="Secciones de la app">
-        <ul>
-            <li><a href="index.html" aria-current="page">Inicio</a></li>
-            <li><a href="explorar.html">Explorar</a></li>
-            <li><a href="carrito.html">Cesta</a></li>
-            <li><a href="perfil.html">Perfil</a></li>
-        </ul>
-    </nav>
+        <nav aria-label="Secciones de la app">
+            <ul>
+                <li><a href="index.html" aria-current="page">Inicio</a></li>
+                <li><a href="explorar.html">Explorar</a></li>
+                <li><a href="carrito.html">Cesta</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+            </ul>
+        </nav>
+
+    </div>
 
     <button type="button" aria-label="Abrir menú">☰</button>
     <button type="button" aria-label="Quitar un ejemplar de La paciente silenciosa">−</button>

@@ -4,38 +4,92 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Carrito</title>
+    <title>Carrito · La Trastienda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
-    <h1>Mi cesta de la compra</h1>
+    <div class="app-container">
 
-    <main>
-        <section>
-            <article>
-                <h2>El psicoanalista</h2>
-                <img src="./imagenes/" alt="El psicoanalista">
-                <p>John Katzenbach</p>
-                <p>10,90 €</p>
-            </article>
-            <article>
-                <h2>Harry Potter y la piedra filosofal</h2>
-                <img src="./imagenes/" alt="Harry Potter y la piedra filosofal">
-                <p>J. K. Rowling</p>
-                <p>12,00 €</p>
-            </article>
-        </section>
+        <header>
+            <a href="index.html">La Trastienda</a>
+            <button type="button" aria-label="Buscar">
+                <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+            </button>
+            <button type="button" aria-label="Abrir menú">
+                <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="4" y1="12" x2="20" y2="12"></line>
+                    <line x1="4" y1="6" x2="20" y2="6"></line>
+                    <line x1="4" y1="18" x2="20" y2="18"></line>
+                </svg>
+            </button>
+        </header>
 
-        <section>
-            <article>
-                <h3>Resumen del pedido</h3>
-                <p><span>Subtotal:</span> <span>23,20 €</span></p>
-                <p><span>Envío:</span> <span>5,99 €</span></p>
-                <p><span>Total:</span> <strong>29,19 €</strong></p>
-                <button type="button">Continuar</button>
-            </article>
-        </section>
-    </main>
+        <main>
+            <h1>Mi cesta · 2 artículos</h1>
+
+            <section>
+                <h2>Tu cesta</h2>
+
+                <article class="libro-carrito">
+                    <img src="https://placehold.co/60x80/png?text=El+psicoanalista" alt="Portada: El psicoanalista" class="card-cover">
+                    <div>
+                        <h3 class="card-title">El psicoanalista</h3>
+                        <p class="card-author">John Katzenbach</p>
+                        <p class="card-price">10,90 €</p>
+                    </div>
+                    <div class="controles-cantidad">
+                        <button type="button" class="btn-cart" aria-label="Quitar un ejemplar de El psicoanalista">−</button>
+                        <span>1</span>
+                        <button type="button" class="btn-cart" aria-label="Añadir un ejemplar de El psicoanalista">+</button>
+                    </div>
+                </article>
+
+                <article class="libro-carrito">
+                    <img src="https://placehold.co/60x80/png?text=Harry+Potter" alt="Portada: Harry Potter y la piedra filosofal" class="card-cover">
+                    <div>
+                        <h3 class="card-title">Harry Potter y la piedra filosofal</h3>
+                        <p class="card-author">J. K. Rowling</p>
+                        <p class="card-price">12,00 €</p>
+                    </div>
+                    <div class="controles-cantidad">
+                        <button type="button" class="btn-cart" aria-label="Quitar un ejemplar de Harry Potter y la piedra filosofal">−</button>
+                        <span>1</span>
+                        <button type="button" class="btn-cart" aria-label="Añadir un ejemplar de Harry Potter y la piedra filosofal">+</button>
+                    </div>
+                </article>
+            </section>
+
+            <section class="resumen">
+                <h2>Resumen del pedido</h2>
+                <dl>
+                    <dt>Subtotal:</dt>
+                    <dd>22,90 €</dd>
+                    <dt>Envío:</dt>
+                    <dd>5,99 €</dd>
+                    <dt class="total">Total:</dt>
+                    <dd class="total">28,89 €</dd>
+                </dl>
+                <a href="#" class="btn-primary">Tramitar pedido</a>
+            </section>
+        </main>
+
+        <nav aria-label="Secciones de la app">
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="explorar.html">Explorar</a></li>
+                <li><a href="carrito.html" aria-current="page">Cesta</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+            </ul>
+        </nav>
+
+    </div>
 </body>
+
 </html>

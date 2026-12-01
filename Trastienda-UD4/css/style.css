@@ -1,28 +1,445 @@
-h1 {
-    font-size: 50px;
-    color: blue;
+/* =========================================
+   Reset universal del modelo de caja
+   ========================================= */
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+/* =========================================
+   Tokens de diseño
+   ========================================= */
+:root {
+  /* Colores primarios */
+  --color-primary-50: #eff6ff;
+  --color-primary-100: #dbeafe;
+  --color-primary-200: #bfdbfe;
+  --color-primary-300: #93c5fd;
+  --color-primary-400: #60a5fa;
+  --color-primary-500: #3b82f6;
+  --color-primary-600: #2563eb;
+  --color-primary-700: #1d4ed8;
+  --color-primary-800: #1e40af;
+  --color-primary-900: #1e3a8a;
+
+  /* Colores neutros */
+  --color-neutral-50: #f8fafc;
+  --color-neutral-100: #f1f5f9;
+  --color-neutral-200: #e2e8f0;
+  --color-neutral-300: #cbd5e1;
+  --color-neutral-400: #94a3b8;
+  --color-neutral-500: #64748b;
+  --color-neutral-600: #475569;
+  --color-neutral-700: #334155;
+  --color-neutral-800: #1e293b;
+  --color-neutral-900: #0f172a;
+
+  /* Semánticos */
+  --bg-page: var(--color-neutral-50);
+  --bg-surface: #ffffff;
+  --text-main: var(--color-neutral-900);
+  --text-muted: var(--color-neutral-500);
+  --border-subtle: var(--color-neutral-200);
+  --brand: var(--color-primary-600);
+  --brand-hover: var(--color-primary-700);
+
+  /* Acento oklch */
+  --color-accent-oklch: oklch(0.65 0.2 260);
+
+  /* Radios y sombras */
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
+
+  /* Fuentes */
+  --font-body: "Inter", system-ui, sans-serif;
+  --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
+
+  /* Tipografía */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+}
+
+/* =========================================
+   Base
+   ========================================= */
+html {
+  line-height: 1.5;
 }
 
 body {
-    font-size: 15px;
-    font-family: "Inter", system-ui, sans-serif;
-    color: black;
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.5;
+  color: var(--text-main);
+  background-color: var(--bg-page);
+}
+
+.app-container {
+  max-width: 393px;
+  margin-inline: auto;
+  padding-inline: 1rem;
+  min-height: 100dvh;
+}
+
+/* =========================================
+   Cabecera
+   ========================================= */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-block: 1rem;
+  border-block-end: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+}
+
+header a {
+  text-decoration: none;
+  color: var(--text-main);
+  font-weight: 600;
+  font-size: var(--text-xl);
+  font-family: var(--font-display);
+}
+
+/* Botones de icono */
+button[aria-label],
+.icon-button {
+  background: transparent;
+  border: 0;
+  color: var(--text-main);
+  padding: 0.5rem;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  font-family: inherit;
+}
+
+button[aria-label]:hover,
+button[aria-label]:focus-visible,
+.icon-button:hover,
+.icon-button:focus-visible {
+  background-color: var(--color-neutral-100);
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* Iconos SVG */
+.icon {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  vertical-align: middle;
+}
+
+/* =========================================
+   Contenido
+   ========================================= */
+main {
+  padding-block: 1rem;
 }
 
 section {
-    font-size: 15px;
-    color: black;
-    background-color: lightgray;
+  margin-block-end: 1.5rem;
 }
 
-article {
-    font-size: 15px;
-    color: black;
-    border: 1px solid black;
-    background-color: lightblue;
+section h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
 }
 
-article img {
-    width: 100px;
-    height: 100px;
+h1 {
+  font-family: var(--font-display);
+  font-size: var(--text-2xl);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  margin: 0 0 1rem;
+}
+
+/* =========================================
+   Tarjetas
+   ========================================= */
+.card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  margin-block-end: 1rem;
+}
+
+.card:hover {
+  box-shadow: var(--shadow-md);
+}
+
+.card .card-title {
+  margin: 0 0 0.25rem;
+  font-family: var(--font-display);
+  font-size: var(--text-lg);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  color: var(--text-main);
+}
+
+.card .card-title a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.card .card-author {
+  margin: 0 0 0.25rem;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.card .card-price {
+  margin: 0 0 0.75rem;
+  font-size: var(--text-sm);
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+/* Primera tarjeta de cada sección (h2 + .card) */
+section h2 + .card {
+  border-color: var(--brand);
+}
+
+/* =========================================
+   Badges
+   ========================================= */
+.badge {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  border-radius: 9999px;
+  background-color: var(--color-primary-100);
+  color: var(--color-primary-900);
+}
+
+.badge:empty {
+  display: none;
+}
+
+article:has(.badge:not(:empty)) {
+  border-color: var(--brand);
+}
+
+/* Badge especial con oklch */
+.badge-especial {
+  background-color: var(--color-accent-oklch);
+  color: #ffffff;
+}
+
+/* =========================================
+   Botón añadir
+   ========================================= */
+.btn-add {
+  display: inline-block;
+  margin-top: 0.5rem;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--brand);
+  color: #ffffff;
+  border: 0;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.btn-add:hover {
+  background-color: var(--brand-hover);
+}
+
+.btn-add:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   Barra inferior
+   ========================================= */
+nav {
+  padding-block: 1rem;
+  border-block-start: 1px solid var(--border-subtle);
+  background-color: var(--bg-surface);
+}
+
+nav ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  gap: 0.5rem;
+  justify-content: center;
+}
+
+nav a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  text-decoration: none;
+  color: var(--text-muted);
+  border-radius: var(--radius-md);
+  font-size: var(--text-sm);
+  font-family: var(--font-body);
+}
+
+nav a:not([aria-current="page"]):hover,
+nav a:not([aria-current="page"]):focus-visible {
+  color: var(--text-main);
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+nav a[aria-current="page"] {
+  color: var(--brand);
+  font-weight: 600;
+  background-color: var(--color-neutral-100);
+}
+
+/* =========================================
+   Medios
+   ========================================= */
+img, picture, svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.card-cover {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  object-position: center top;
+  background-color: var(--color-neutral-100);
+}
+
+p.explicativo {
+  max-width: 65ch;
+}
+
+/* =========================================
+   Pantalla Carrito
+   ========================================= */
+.libro-carrito {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.75rem 0;
+  border-block-end: 1px solid var(--border-subtle);
+}
+
+.libro-carrito img {
+  width: 60px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: var(--radius-md);
+  background-color: var(--color-neutral-100);
+}
+
+.libro-carrito h3 {
+  margin: 0 0 0.25rem;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--text-main);
+}
+
+.libro-carrito p {
+  margin: 0;
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+}
+
+.controles-cantidad {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.controles-cantidad span {
+  font-size: var(--text-base);
+  min-width: 1.5rem;
+  text-align: center;
+}
+
+.btn-cart {
+  padding: 0.4rem 0.8rem;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  cursor: pointer;
+}
+
+.btn-cart:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.btn-cart:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+.resumen dl {
+  margin: 0;
+  font-size: var(--text-sm);
+}
+
+.resumen dt {
+  color: var(--text-muted);
+}
+
+.resumen dd {
+  margin: 0;
+  color: var(--text-main);
+  font-weight: 600;
+}
+
+.resumen .total {
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 0.5rem;
+  margin-top: 0.5rem;
+}
+
+.resumen .total dd {
+  color: var(--brand);
+  font-size: var(--text-base);
+}
+
+.btn-primary {
+  display: block;
+  width: 100%;
+  padding: 0.75rem 1rem;
+  background-color: var(--brand);
+  color: #ffffff;
+  border: 0;
+  border-radius: var(--radius-md);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 500;
+  cursor: pointer;
+  text-align: center;
+  text-decoration: none;
+}
+
+.btn-primary:hover {
+  background-color: var(--brand-hover);
+}
+
+.btn-primary:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
 }
