@@ -9,7 +9,6 @@
    Tokens de diseño
    ========================================= */
 :root {
-  /* Colores primarios */
   --color-primary-50: #eff6ff;
   --color-primary-100: #dbeafe;
   --color-primary-200: #bfdbfe;
@@ -21,7 +20,6 @@
   --color-primary-800: #1e40af;
   --color-primary-900: #1e3a8a;
 
-  /* Colores neutros */
   --color-neutral-50: #f8fafc;
   --color-neutral-100: #f1f5f9;
   --color-neutral-200: #e2e8f0;
@@ -33,7 +31,6 @@
   --color-neutral-800: #1e293b;
   --color-neutral-900: #0f172a;
 
-  /* Semánticos */
   --bg-page: var(--color-neutral-50);
   --bg-surface: #ffffff;
   --text-main: var(--color-neutral-900);
@@ -42,21 +39,17 @@
   --brand: var(--color-primary-600);
   --brand-hover: var(--color-primary-700);
 
-  /* Acento oklch */
   --color-accent-oklch: oklch(0.65 0.2 260);
 
-  /* Radios y sombras */
   --radius-md: 8px;
   --radius-lg: 12px;
   --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
   --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
 
-  /* Fuentes */
   --font-body: "Inter", system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
 
-  /* Tipografía */
   --text-xs: 0.75rem;
   --text-sm: 0.875rem;
   --text-base: 1rem;
@@ -64,6 +57,11 @@
   --text-xl: 1.25rem;
   --text-2xl: 1.5rem;
   --text-3xl: 1.875rem;
+
+  --z-sticky: 20;
+  --z-overlay: 40;
+  --z-modal: 50;
+  --bg-backdrop: rgb(15 23 42 / 0.55);
 }
 
 /* =========================================
@@ -93,6 +91,9 @@ body {
    Cabecera
    ========================================= */
 header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: var(--z-sticky);
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -109,7 +110,6 @@ header a {
   font-family: var(--font-display);
 }
 
-/* Botones de icono */
 button[aria-label],
 .icon-button {
   background: transparent;
@@ -130,7 +130,6 @@ button[aria-label]:focus-visible,
   outline-offset: 2px;
 }
 
-/* Iconos SVG */
 .icon {
   display: inline-block;
   width: 1.25rem;
@@ -143,6 +142,7 @@ button[aria-label]:focus-visible,
    ========================================= */
 main {
   padding-block: 1rem;
+  padding-block-end: 5rem;
 }
 
 section {
@@ -170,6 +170,8 @@ h1 {
    Tarjetas
    ========================================= */
 .card {
+  position: relative;
+  isolation: isolate;
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-lg);
@@ -209,7 +211,6 @@ h1 {
   font-weight: 600;
 }
 
-/* Primera tarjeta de cada sección (h2 + .card) */
 section h2 + .card {
   border-color: var(--brand);
 }
@@ -228,6 +229,14 @@ section h2 + .card {
   color: #ffffff;
 }
 
+.card .badge {
+  position: absolute;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 1;
+  margin: 0;
+}
+
 .badge:empty {
   display: none;
 }
@@ -236,7 +245,6 @@ article:has(.badge:not(:empty)) {
   border-color: var(--brand);
 }
 
-/* Badge especial con oklch */
 .badge-especial {
   background-color: var(--color-accent-oklch);
   color: #ffffff;
@@ -275,6 +283,15 @@ nav {
   padding-block: 1rem;
   border-block-start: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
+}
+
+nav[aria-label="Secciones de la app"] {
+  position: fixed;
+  inset-block-end: 0;
+  inset-inline: 0;
+  max-width: 393px;
+  margin-inline: auto;
+  z-index: var(--z-sticky);
 }
 
 nav ul {
@@ -442,6 +459,135 @@ p.explicativo {
 }
 
 .btn-primary:focus-visible {
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   Menú lateral (popover)
+   ========================================= */
+.drawer {
+  position: fixed;
+  inset-block: 0;
+  inset-inline-start: 0;
+  inset-inline-end: auto;
+  margin: 0;
+  width: min(75vw, 295px);
+  height: 100dvh;
+  padding: 1.5rem;
+  border: 0;
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
+}
+
+.drawer::backdrop {
+  background-color: var(--bg-backdrop);
+}
+
+.drawer p {
+  margin: 1rem 0;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  font-weight: 600;
+}
+
+.drawer ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.drawer a {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+.drawer a:hover,
+.drawer a:focus-visible {
+  color: var(--text-main);
+  background-color: var(--color-neutral-100);
+  outline: 2px solid var(--brand);
+  outline-offset: 2px;
+}
+
+/* =========================================
+   Ventana modal (dialog)
+   ========================================= */
+.modal {
+  max-width: min(90vw, 350px);
+  padding: 1.5rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
+}
+
+.modal::backdrop {
+  background-color: var(--bg-backdrop);
+}
+
+.modal h2 {
+  margin: 0 0 0.75rem;
+  font-family: var(--font-display);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.modal p {
+  margin: 0 0 1rem;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.modal a {
+  display: block;
+  margin-block-end: 0.5rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--brand);
+  color: #ffffff;
+  font-size: var(--text-sm);
+  font-weight: 500;
+  text-align: center;
+  text-decoration: none;
+}
+
+.modal a:hover {
+  background-color: var(--brand-hover);
+}
+
+.modal form {
+  margin: 0;
+}
+
+.modal form button {
+  width: 100%;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  color: var(--text-main);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.modal form button:hover {
+  border-color: var(--brand);
+  color: var(--brand);
+}
+
+.modal a:focus-visible,
+.modal form button:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
 }

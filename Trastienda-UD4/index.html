@@ -22,7 +22,7 @@
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
             </button>
-            <button type="button" aria-label="Abrir menú">
+            <button type="button" aria-label="Abrir menú" popovertarget="menu-drawer">
                 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="4" y1="12" x2="20" y2="12"></line>
                     <line x1="4" y1="6" x2="20" y2="6"></line>
@@ -43,7 +43,7 @@
                         <h3 class="card-title"><a href="detalle.html">Harry Potter y la piedra filosofal</a></h3>
                         <p class="card-author">J. K. Rowling</p>
                         <p class="card-price">19,90 €</p>
-                        <button type="button" class="btn-add">Añadir a la cesta</button>
+                        <button type="button" class="btn-add" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
                     </div>
                 </article>
                 <article class="card">
@@ -52,7 +52,7 @@
                         <h3 class="card-title"><a href="detalle.html">Harry Potter y la cámara secreta</a></h3>
                         <p class="card-author">J. K. Rowling</p>
                         <p class="card-price">20,90 €</p>
-                        <button type="button" class="btn-add">Añadir a la cesta</button>
+                        <button type="button" class="btn-add" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
                     </div>
                 </article>
                 <article class="card">
@@ -61,7 +61,7 @@
                         <h3 class="card-title"><a href="detalle.html">Los juegos del hambre</a></h3>
                         <p class="card-author">Suzanne Collins</p>
                         <p class="card-price">18,90 €</p>
-                        <button type="button" class="btn-add">Añadir a la cesta</button>
+                        <button type="button" class="btn-add" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
                     </div>
                 </article>
                 <article class="card">
@@ -70,7 +70,7 @@
                         <h3 class="card-title"><a href="detalle.html">Juego de tronos</a></h3>
                         <p class="card-author">George R. R. Martin</p>
                         <p class="card-price">24,90 €</p>
-                        <button type="button" class="btn-add">Añadir a la cesta</button>
+                        <button type="button" class="btn-add" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
                     </div>
                 </article>
             </section>
@@ -84,7 +84,7 @@
                         <h3 class="card-title"><a href="detalle.html">El señor de los anillos: La comunidad del anillo</a></h3>
                         <p class="card-author">J. R. R. Tolkien</p>
                         <p class="card-price">27,90 €</p>
-                        <button type="button" class="btn-add">Añadir a la cesta</button>
+                        <button type="button" class="btn-add" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
                     </div>
                 </article>
                 <article class="card">
@@ -93,7 +93,7 @@
                         <h3 class="card-title"><a href="detalle.html">Percy Jackson y el ladrón del rayo</a></h3>
                         <p class="card-author">Rick Riordan</p>
                         <p class="card-price">16,90 €</p>
-                        <button type="button" class="btn-add">Añadir a la cesta</button>
+                        <button type="button" class="btn-add" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
                     </div>
                 </article>
                 <article class="card">
@@ -102,7 +102,7 @@
                         <h3 class="card-title"><a href="detalle.html">Crepúsculo</a></h3>
                         <p class="card-author">Stephenie Meyer</p>
                         <p class="card-price">17,90 €</p>
-                        <button type="button" class="btn-add">Añadir a la cesta</button>
+                        <button type="button" class="btn-add" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
                     </div>
                 </article>
                 <article class="card">
@@ -111,7 +111,7 @@
                         <h3 class="card-title"><a href="detalle.html">Divergente</a></h3>
                         <p class="card-author">Veronica Roth</p>
                         <p class="card-price">18,90 €</p>
-                        <button type="button" class="btn-add">Añadir a la cesta</button>
+                        <button type="button" class="btn-add" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
                     </div>
                 </article>
             </section>
@@ -126,7 +126,29 @@
             </ul>
         </nav>
 
+        <aside id="menu-drawer" popover class="drawer" aria-label="Menú lateral">
+            <button type="button" popovertarget="menu-drawer" popovertargetaction="hide" aria-label="Cerrar menú">
+                ✕
+            </button>
+            <p>La Trastienda</p>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="explorar.html">Explorar</a></li>
+                <li><a href="carrito.html">Cesta</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+            </ul>
+        </aside>
+
     </div>
+
+    <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+        <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+        <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+        <a href="carrito.html">Ir a la cesta</a>
+        <form method="dialog">
+            <button type="submit">Seguir comprando</button>
+        </form>
+    </dialog>
 </body>
 
 </html>
