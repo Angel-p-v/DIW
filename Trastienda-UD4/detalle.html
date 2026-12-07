@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harry Potter y la piedra filosofal · La Trastienda</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div class="app-container">
+
+        <header>
+            <a href="index.html" aria-label="Volver al inicio" class="icon-button">
+                <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="19" y1="12" x2="5" y2="12"></line>
+                    <polyline points="12 19 5 12 12 5"></polyline>
+                </svg>
+            </a>
+        </header>
+
+        <main class="book-detail">
+            <div class="book-cover-wrap">
+                <span class="badge badge--featured">Más vendido</span>
+                <img src="img/harry-potter-1.jpg" alt="Portada: Harry Potter y la piedra filosofal" class="card-cover">
+            </div>
+
+            <h1>Harry Potter y la piedra filosofal</h1>
+            <p class="book-author">J. K. Rowling</p>
+            <p class="book-price">19,90 €</p>
+
+            <button type="button" class="btn-primary" commandfor="modal-cesta" command="show-modal">Añadir a la cesta</button>
+
+            <section class="book-synopsis">
+                <h2>Sinopsis</h2>
+                <p>Harry Potter se ha quedado huérfano y vive con sus tíos. Todo cambia cuando recibe una carta que lo invita a estudiar en Hogwarts, una escuela de magia y hechicería. Allí descubrirá un mundo lleno de secretos, amistades y peligros.</p>
+            </section>
+
+            <section>
+                <h2>Ficha técnica</h2>
+                <ul class="book-specs">
+                    <li>ISBN: 978-84-9838-235-4</li>
+                    <li>Páginas: 256</li>
+                    <li>Editorial: Salamandra</li>
+                    <li>Encuadernación: Tapa dura</li>
+                </ul>
+            </section>
+        </main>
+
+    </div>
+
+    <dialog id="modal-cesta" class="modal" aria-labelledby="titulo-modal-cesta">
+        <h2 id="titulo-modal-cesta">Añadido a tu cesta</h2>
+        <p>El libro se ha guardado en tu cesta. ¿Qué quieres hacer ahora?</p>
+        <a href="carrito.html">Ir a la cesta</a>
+        <form method="dialog">
+            <button type="submit">Seguir comprando</button>
+        </form>
+    </dialog>
+</body>
+
+</html>

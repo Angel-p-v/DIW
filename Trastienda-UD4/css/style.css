@@ -71,6 +71,11 @@ html {
   line-height: 1.5;
 }
 
+::selection {
+  background-color: var(--color-primary-100);
+  color: var(--text-main);
+}
+
 body {
   margin: 0;
   font-family: var(--font-body);
@@ -141,8 +146,7 @@ button[aria-label]:focus-visible,
    Contenido
    ========================================= */
 main {
-  padding-block: 1rem;
-  padding-block-end: 5rem;
+  padding-block: 1rem 5rem;
 }
 
 section {
@@ -158,6 +162,16 @@ section h2 {
   color: var(--text-main);
 }
 
+section > h2::after {
+  content: "";
+  display: block;
+  width: 2.5rem;
+  height: 3px;
+  margin-block-start: 0.35rem;
+  background-color: var(--brand);
+  border-radius: 9999px;
+}
+
 h1 {
   font-family: var(--font-display);
   font-size: var(--text-2xl);
@@ -169,12 +183,21 @@ h1 {
 /* =========================================
    Tarjetas
    ========================================= */
+.card,
+.drawer,
+.modal {
+  background-color: var(--bg-surface);
+}
+
+.card,
+.modal {
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+}
+
 .card {
   position: relative;
   isolation: isolate;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
   overflow: hidden;
   box-shadow: var(--shadow-sm);
   margin-block-end: 1rem;
@@ -211,7 +234,8 @@ h1 {
   font-weight: 600;
 }
 
-section h2 + .card {
+section h2 + .card,
+article:has(.badge:not(:empty)) {
   border-color: var(--brand);
 }
 
@@ -229,7 +253,8 @@ section h2 + .card {
   color: #ffffff;
 }
 
-.card .badge {
+.card .badge,
+.book-cover-wrap .badge {
   position: absolute;
   inset-block-start: 0.75rem;
   inset-inline-start: 0.75rem;
@@ -241,21 +266,29 @@ section h2 + .card {
   display: none;
 }
 
-article:has(.badge:not(:empty)) {
-  border-color: var(--brand);
-}
-
 .badge-especial {
   background-color: var(--color-accent-oklch);
   color: #ffffff;
 }
 
+.badge--featured::before {
+  content: "";
+  display: inline-block;
+  width: 0.45rem;
+  height: 0.45rem;
+  margin-inline-end: 0.4rem;
+  border-radius: 50%;
+  background-color: currentColor;
+  vertical-align: middle;
+}
+
 /* =========================================
    Botón añadir
    ========================================= */
-.btn-add {
+.card button,
+.btn-primary,
+.modal a {
   display: inline-block;
-  margin-top: 0.5rem;
   padding: 0.75rem 1.25rem;
   background-color: var(--brand);
   color: #ffffff;
@@ -265,13 +298,25 @@ article:has(.badge:not(:empty)) {
   font-size: var(--text-sm);
   font-weight: 500;
   cursor: pointer;
+  text-align: center;
+  text-decoration: none;
 }
 
-.btn-add:hover {
+.card button {
+  margin-block-start: 0.5rem;
+}
+
+.card button:hover,
+.btn-primary:hover,
+.modal a:hover {
   background-color: var(--brand-hover);
 }
 
-.btn-add:focus-visible {
+.card button:focus-visible,
+.btn-primary:focus-visible,
+.btn-cart:focus-visible,
+.modal a:focus-visible,
+.modal form button:focus-visible {
   outline: 2px solid var(--brand);
   outline-offset: 2px;
 }
@@ -303,12 +348,16 @@ nav ul {
   justify-content: center;
 }
 
-nav a {
+nav a,
+.drawer a {
   display: block;
   padding: 0.5rem 0.75rem;
-  text-decoration: none;
-  color: var(--text-muted);
   border-radius: var(--radius-md);
+  color: var(--text-muted);
+  text-decoration: none;
+}
+
+nav a {
   font-size: var(--text-sm);
   font-family: var(--font-body);
 }
@@ -341,6 +390,61 @@ img, picture, svg {
   object-fit: cover;
   object-position: center top;
   background-color: var(--color-neutral-100);
+}
+
+.book-cover-wrap {
+  position: relative;
+  isolation: isolate;
+  width: fit-content;
+  margin-block-end: 1rem;
+}
+
+.book-detail .card-cover {
+  width: 200px;
+  border-radius: var(--radius-lg);
+}
+
+.book-author {
+  margin: 0 0 0.25rem;
+  font-size: var(--text-base);
+  color: var(--text-muted);
+}
+
+.book-price {
+  margin: 0 0 1rem;
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--brand);
+}
+
+.book-synopsis {
+  max-width: 65ch;
+}
+
+.book-synopsis > p:first-of-type::first-letter {
+  font-family: var(--font-display);
+  font-size: 2.75rem;
+  font-weight: 700;
+  line-height: 0.9;
+  float: left;
+  margin-inline-end: 0.5rem;
+  color: var(--brand);
+}
+
+.book-specs {
+  margin: 0;
+  padding-inline-start: 1.25rem;
+}
+
+.book-specs li {
+  margin-block-end: 0.25rem;
+  font-size: var(--text-sm);
+  color: var(--text-muted);
+}
+
+.book-specs li::marker {
+  color: var(--brand);
+  font-weight: 700;
 }
 
 p.explicativo {
@@ -391,8 +495,8 @@ p.explicativo {
   text-align: center;
 }
 
-.btn-cart {
-  padding: 0.4rem 0.8rem;
+.btn-cart,
+.modal form button {
   background-color: var(--bg-surface);
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
@@ -402,14 +506,14 @@ p.explicativo {
   cursor: pointer;
 }
 
-.btn-cart:hover {
-  border-color: var(--brand);
-  color: var(--brand);
+.btn-cart {
+  padding: 0.4rem 0.8rem;
 }
 
-.btn-cart:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
+.btn-cart:hover,
+.modal form button:hover {
+  border-color: var(--brand);
+  color: var(--brand);
 }
 
 .resumen dl {
@@ -442,30 +546,23 @@ p.explicativo {
   display: block;
   width: 100%;
   padding: 0.75rem 1rem;
-  background-color: var(--brand);
-  color: #ffffff;
-  border: 0;
-  border-radius: var(--radius-md);
-  font-family: var(--font-body);
   font-size: var(--text-base);
-  font-weight: 500;
-  cursor: pointer;
-  text-align: center;
-  text-decoration: none;
-}
-
-.btn-primary:hover {
-  background-color: var(--brand-hover);
-}
-
-.btn-primary:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
 }
 
 /* =========================================
    Menú lateral (popover)
    ========================================= */
+.drawer,
+.modal {
+  color: var(--text-main);
+  box-shadow: var(--shadow-lg);
+}
+
+.drawer::backdrop,
+.modal::backdrop {
+  background-color: var(--bg-backdrop);
+}
+
 .drawer {
   position: fixed;
   inset-block: 0;
@@ -476,13 +573,6 @@ p.explicativo {
   height: 100dvh;
   padding: 1.5rem;
   border: 0;
-  background-color: var(--bg-surface);
-  color: var(--text-main);
-  box-shadow: var(--shadow-lg);
-}
-
-.drawer::backdrop {
-  background-color: var(--bg-backdrop);
 }
 
 .drawer p {
@@ -501,14 +591,6 @@ p.explicativo {
   gap: 0.25rem;
 }
 
-.drawer a {
-  display: block;
-  padding: 0.5rem 0.75rem;
-  border-radius: var(--radius-md);
-  color: var(--text-muted);
-  text-decoration: none;
-}
-
 .drawer a:hover,
 .drawer a:focus-visible {
   color: var(--text-main);
@@ -523,15 +605,6 @@ p.explicativo {
 .modal {
   max-width: min(90vw, 350px);
   padding: 1.5rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  background-color: var(--bg-surface);
-  color: var(--text-main);
-  box-shadow: var(--shadow-lg);
-}
-
-.modal::backdrop {
-  background-color: var(--bg-backdrop);
 }
 
 .modal h2 {
@@ -551,17 +624,6 @@ p.explicativo {
   display: block;
   margin-block-end: 0.5rem;
   padding: 0.75rem 1rem;
-  border-radius: var(--radius-md);
-  background-color: var(--brand);
-  color: #ffffff;
-  font-size: var(--text-sm);
-  font-weight: 500;
-  text-align: center;
-  text-decoration: none;
-}
-
-.modal a:hover {
-  background-color: var(--brand-hover);
 }
 
 .modal form {
@@ -571,23 +633,5 @@ p.explicativo {
 .modal form button {
   width: 100%;
   padding: 0.75rem 1rem;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-md);
-  background-color: var(--bg-surface);
-  color: var(--text-main);
-  font-family: var(--font-body);
-  font-size: var(--text-sm);
   font-weight: 500;
-  cursor: pointer;
-}
-
-.modal form button:hover {
-  border-color: var(--brand);
-  color: var(--brand);
-}
-
-.modal a:focus-visible,
-.modal form button:focus-visible {
-  outline: 2px solid var(--brand);
-  outline-offset: 2px;
 }
