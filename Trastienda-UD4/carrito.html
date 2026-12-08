@@ -22,7 +22,7 @@
                     <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
                 </svg>
             </button>
-            <button type="button" aria-label="Abrir menú">
+            <button type="button" aria-label="Abrir menú" popovertarget="menu-drawer">
                 <svg class="icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                     <line x1="4" y1="12" x2="20" y2="12"></line>
                     <line x1="4" y1="6" x2="20" y2="6"></line>
@@ -88,6 +88,19 @@
                 <li><a href="perfil.html">Perfil</a></li>
             </ul>
         </nav>
+
+        <aside id="menu-drawer" popover class="drawer" aria-label="Menú lateral">
+            <button type="button" popovertarget="menu-drawer" popovertargetaction="hide" aria-label="Cerrar menú">
+                ✕
+            </button>
+            <p>La Trastienda</p>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="explorar.html">Explorar</a></li>
+                <li><a href="carrito.html">Cesta</a></li>
+                <li><a href="perfil.html">Perfil</a></li>
+            </ul>
+        </aside>
 
     </div>
 </body>
