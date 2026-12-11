@@ -41,7 +41,7 @@
   --text-muted: var(--color-neutral-500);
   --text-on-brand: oklch(1 0 0);
   --border-subtle: var(--color-neutral-200);
-/* A7 */
+  /* A7 */
   --brand: var(--color-primary-600);
   --brand-hover: var(--color-primary-700);
 
@@ -51,12 +51,10 @@
   --shadow-md: 0 4px 6px -1px oklch(0 0 0 / 0.1), 0 2px 4px -2px oklch(0 0 0 / 0.1);
   --shadow-lg: 0 10px 15px -3px oklch(0 0 0 / 0.1), 0 4px 6px -4px oklch(0 0 0 / 0.1);
 
-/* A6 */
   --font-body: "Inter", system-ui, sans-serif;
   --font-display: "Plus Jakarta Sans", system-ui, sans-serif;
 
   --text-xs: 0.75rem;
-/* A9 */
   --text-sm: 0.875rem;
   --text-base: 1rem;
   --text-lg: 1.125rem;
@@ -64,7 +62,7 @@
   --text-2xl: 1.5rem;
   --text-3xl: 1.875rem;
 
-/* C5 */
+  /* C5 */
   --z-sticky: 20;
 }
 
@@ -82,21 +80,19 @@ html {
 
 body {
   margin: 0;
-/* A6 */
+  /* A6 */
   font-family: var(--font-body);
   font-size: var(--text-base);
-/* A10 */
   line-height: 1.5;
   color: var(--text-main);
   background-color: var(--bg-page);
 }
 
+/* B2 */
 .app-container {
   max-width: 393px;
   margin-inline: auto;
   padding-inline: 1rem;
-/* B2 */
-/* A10 */
   min-height: 100dvh;
 }
 
@@ -104,7 +100,7 @@ body {
    Cabecera (sin flex: float + inline-block)
    ========================================= */
 header {
-/* C3 */
+  /* C3 */
   position: sticky;
   inset-block-start: 0;
   z-index: var(--z-sticky);
@@ -119,7 +115,6 @@ header {
     clear: both;
   }
 
-/* A12 */
   & > a {
     float: inline-start;
     color: var(--text-main);
@@ -133,8 +128,6 @@ header {
     line-height: 2.25rem;
   }
 
-/* B10 */
-/* A12 */
   & button[aria-label] {
     display: inline-block;
     vertical-align: middle;
@@ -165,7 +158,6 @@ button[aria-label]:focus-visible,
   outline-offset: 2px;
 }
 
-/* B10 */
 .icon {
   display: inline-block;
   width: 1.25rem;
@@ -193,6 +185,7 @@ section h2 {
   color: var(--text-main);
 }
 
+/* C9 */
 section > h2::after {
   content: "";
   display: block;
@@ -228,13 +221,13 @@ h1 {
 }
 
 /* C1 */
-/* C5 */
 .card {
   position: relative;
   isolation: isolate;
   overflow: hidden;
-/* B8 */
+  /* B8 */
   box-shadow: var(--shadow-sm);
+  /* B3 */
   margin-block-end: 1rem;
 
   &:hover {
@@ -255,8 +248,7 @@ h1 {
     }
   }
 
-/* A9 */
-/* A6 */
+  /* A9 */
   & .card-author {
     margin: 0 0 0.25rem;
     font-size: var(--text-sm);
@@ -270,18 +262,16 @@ h1 {
     font-weight: 600;
   }
 
-/* C2 */
-/* C1 */
   & .badge {
     position: absolute;
+    /* C2 */
     inset-block-start: 0.75rem;
     inset-inline-start: 0.75rem;
     z-index: 1;
     margin: 0;
   }
 
-/* A8 */
-/* B4 */
+  /* B4 */
   & button {
     display: inline-block;
     margin-block-start: 0.5rem;
@@ -297,7 +287,7 @@ h1 {
     text-align: center;
     text-decoration: none;
 
-/* A8 */
+    /* A8 */
     &:hover {
       background-color: var(--brand-hover);
     }
@@ -308,7 +298,7 @@ h1 {
     }
   }
 
-/* A3 */
+  /* A3 */
   &:has(.badge:not(:empty)) {
     border-color: var(--brand);
   }
@@ -322,7 +312,6 @@ section h2 + .card {
 /* =========================================
    Badges
    ========================================= */
-/* C12 */
 .badge {
   display: inline-block;
   padding: 0.25rem 0.75rem;
@@ -330,8 +319,7 @@ section h2 + .card {
   font-weight: 600;
   border-radius: 9999px;
   margin: 0.75rem;
-/* A7 */
-/* B9 */
+  /* B9 */
   background-image: linear-gradient(135deg, var(--color-primary-600), var(--color-primary-800));
   color: var(--text-on-brand);
 }
@@ -392,9 +380,7 @@ nav {
   border-block-start: 1px solid var(--border-subtle);
   background-color: var(--bg-surface);
 
-/* A5 */
-/* A1 */
-/* C4 */
+  /* C4 */
   &[aria-label="Secciones de la app"] {
     position: fixed;
     inset-block-end: 0;
@@ -420,7 +406,6 @@ nav {
     margin-inline-start: 0.5rem;
   }
 
-/* A5 */
   & a {
     display: inline-block;
     padding: 0.5rem 0.75rem;
@@ -430,6 +415,7 @@ nav {
     font-size: var(--text-sm);
     font-family: var(--font-body);
 
+    /* A5 */
     &:not([aria-current="page"]):hover,
     &:not([aria-current="page"]):focus-visible {
       color: var(--text-main);
@@ -437,8 +423,7 @@ nav {
       outline-offset: 2px;
     }
 
-/* A5 */
-/* A1 */
+    /* A1 */
     &[aria-current="page"] {
       color: var(--brand);
       font-weight: 600;
@@ -457,7 +442,6 @@ img, picture, svg {
   display: block;
 }
 
-/* C12 */
 /* B6 */
 .card-cover {
   width: 100%;
